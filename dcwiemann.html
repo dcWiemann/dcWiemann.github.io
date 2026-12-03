@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dcWiemann</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Tokens: light (default) ── */
+    :root {
+      --bg:     #fdf6ec;
+      --text:   #1a1a18;
+      --muted:  #7a7870;
+      --accent: #2a2a28;
+      --border: #d8d5cf;
+      --toggle-icon: '☾';
+    }
+
+    /* ── Dark: manual override ── */
+    [data-theme="dark"] {
+      --bg:     #18181a;
+      --text:   #ede8e0;
+      --muted:  #b7b1a8;
+      --accent: #ede8e0;
+      --border: #2e2e2c;
+      --toggle-icon: '○';
+    }
+
+
+    html, body { height: 100%; }
+
+    body {
+      background-color: var(--bg);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 3rem 1.5rem;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .top-right {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .github-link {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-family: 'Jost', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.7rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .github-link svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .github-link:hover { border-color: var(--accent); color: var(--text); }
+
+    /* ── Theme toggle ── */
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-family: 'Jost', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .theme-toggle:hover { border-color: var(--accent); color: var(--text); }
+
+    /* ── Card ── */
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      max-width: 420px;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--accent);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .text {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .greeting {
+      font-family: 'Cormorant', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .intro {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .intro a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+
+    .intro a:hover { text-decoration-color: var(--text); }
+
+    .divider {
+      width: 32px;
+      height: 1px;
+      background: var(--border);
+      transition: background 0.3s;
+    }
+
+    .amps-line {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .amps-line a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+      transition: text-decoration-color 0.2s;
+    }
+
+    .amps-line a:hover { text-decoration-color: var(--text); }
+
+    .contact-btn {
+      display: inline-block;
+      padding: 0.6rem 1.8rem;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.3s;
+    }
+
+    .contact-btn:hover,
+    .contact-btn.active { background: var(--accent); color: var(--bg); }
+
+    /* ── Inline form expand ── */
+    .form-wrap {
+      width: 100%;
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .form-wrap.open { grid-template-rows: 1fr; }
+
+    .form-inner { overflow: hidden; }
+
+    .form-inner form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding-top: 1.5rem;
+    }
+
+    .form-inner input,
+    .form-inner textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, color 0.3s, background 0.3s;
+      resize: none;
+    }
+
+    .form-inner input:focus,
+    .form-inner textarea:focus { border-color: var(--accent); }
+
+    .form-inner input::placeholder,
+    .form-inner textarea::placeholder { color: var(--border); }
+
+    .submit-btn {
+      padding: 0.6rem 1.8rem;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.3s;
+      width: 100%;
+    }
+
+    .submit-btn:hover { background: var(--accent); color: var(--bg); }
+    .submit-btn:disabled { opacity: 0.4; cursor: default; }
+
+    .form-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1em;
+    }
+
+    @media (min-width: 760px) {
+      .intro { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-right">
+    <a class="github-link" href="https://github.com/dcWiemann/" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.53 7.53 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+      </svg>
+    </a>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">Light</button>
+  </div>
+
+  <div class="card">
+    <div class="avatar"><img src="avatar.jpeg" alt="Dorothea C. Wiemann" /></div>
+
+    <div class="text">
+      <div class="greeting">Hi!</div>
+      <div class="intro">I'm Dorothea C. Wiemann. I'm an electrical engineer and author of the <a href="https://github.com/dcWiemann/pecanet" target="_blank" rel="noopener">PECANET simulation engine</a>.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="contact-btn" id="toggle-btn" onclick="toggleForm()">Contact</button>
+
+    <div class="form-wrap" id="form-wrap">
+      <div class="form-inner">
+        <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
+        <form id="contact-form" action="https://formspree.io/f/mjgzgndj" method="POST">
+          <input type="text"  name="name"    placeholder="Name"    required />
+          <input type="email" name="email"   placeholder="Email"   required />
+          <textarea name="message" rows="5"  placeholder="Message" required></textarea>
+          <div class="form-status" id="form-status"></div>
+          <button type="submit" class="submit-btn" id="submit-btn">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Theme logic ──
+    const labels = { light: 'Dark', dark: 'Light' }; // label shows what clicking will switch TO
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('theme-toggle').textContent = labels[t];
+      localStorage.setItem('theme', t);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    // Use saved preference, or fall back to system preference
+    const saved = localStorage.getItem('theme');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (systemDark ? 'dark' : 'light'));
+
+    // ── Contact form ──
+    function toggleForm() {
+      const wrap = document.getElementById('form-wrap');
+      const btn  = document.getElementById('toggle-btn');
+      const open = wrap.classList.toggle('open');
+      btn.classList.toggle('active', open);
+      btn.textContent = open ? 'Close' : 'Contact';
+    }
+
+    const form      = document.getElementById('contact-form');
+    const status    = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      submitBtn.textContent = 'Sending…';
+      submitBtn.disabled = true;
+
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+
+      if (res.ok) {
+        status.textContent = 'Message sent.';
+        form.reset();
+        setTimeout(() => {
+          toggleForm();
+          status.textContent = '';
+          submitBtn.textContent = 'Send';
+          submitBtn.disabled = false;
+        }, 1800);
+      } else {
+        status.textContent = 'Something went wrong. Try again.';
+        submitBtn.textContent = 'Send';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
