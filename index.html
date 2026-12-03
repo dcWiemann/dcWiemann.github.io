@@ -328,23 +328,6 @@
 
     .form-notice a:hover { color: var(--text); text-decoration-color: var(--text); }
 
-    /* ── Footer ── */
-    .site-footer {
-      margin-top: 2rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .site-footer a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .site-footer a:hover { color: var(--text); }
-
     @media (min-width: 760px) {
       .intro { white-space: nowrap; }
     }
@@ -381,15 +364,11 @@
           <textarea name="message" rows="5"  placeholder="Message" required></textarea>
           <div class="form-status" id="form-status"></div>
           <button type="submit" class="submit-btn" id="submit-btn">Send</button>
-          <p class="form-notice">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben gemäß der <a href="privacy.html">Datenschutzerklärung</a> zu.</p>
+          <p class="form-notice">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben gemäß der <a href="privacy.html" target="_blank" rel="noopener">Datenschutzerklärung</a> zu.</p>
         </form>
       </div>
     </div>
   </div>
-
-  <footer class="site-footer">
-    <a href="privacy.html">Datenschutz</a>
-  </footer>
 
   <script>
     // ── Theme logic ──
