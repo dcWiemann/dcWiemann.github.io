@@ -4,10 +4,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>dcWiemann</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
   <style>
+    /* ── Self-hosted fonts (no external requests) ──
+       Cormorant & Jost, SIL Open Font License 1.1.
+       Licenses: fonts/OFL-Cormorant.txt, fonts/OFL-Jost.txt
+       Cormorant roman and Jost are variable fonts; the weight range of each
+       file is declared below, so 400/500 resp. 300/400 render as before. */
+
+    /* Cormorant — roman, variable wght 300–700 */
+    @font-face {
+      font-family: 'Cormorant';
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      src: url('fonts/cormorant-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Cormorant';
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      src: url('fonts/cormorant-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    /* Cormorant — italic, static weight 400 */
+    @font-face {
+      font-family: 'Cormorant';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/cormorant-italic-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Cormorant';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/cormorant-italic-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    /* Jost — variable wght 100–900 */
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('fonts/jost-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('fonts/jost-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     /* ── Tokens: light (default) ── */
@@ -171,23 +228,6 @@
       transition: background 0.3s;
     }
 
-    .amps-line {
-      font-size: 0.875rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.6;
-    }
-
-    .amps-line a {
-      color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--border);
-      transition: text-decoration-color 0.2s;
-    }
-
-    .amps-line a:hover { text-decoration-color: var(--text); }
-
     .contact-btn {
       display: inline-block;
       padding: 0.6rem 1.8rem;
@@ -271,6 +311,40 @@
       min-height: 1em;
     }
 
+    .form-notice {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .form-notice a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: var(--border);
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+
+    .form-notice a:hover { color: var(--text); text-decoration-color: var(--text); }
+
+    /* ── Footer ── */
+    .site-footer {
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .site-footer a:hover { color: var(--text); }
+
     @media (min-width: 760px) {
       .intro { white-space: nowrap; }
     }
@@ -301,17 +375,21 @@
 
     <div class="form-wrap" id="form-wrap">
       <div class="form-inner">
-        <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
         <form id="contact-form" action="https://formspree.io/f/mjgzgndj" method="POST">
           <input type="text"  name="name"    placeholder="Name"    required />
           <input type="email" name="email"   placeholder="Email"   required />
           <textarea name="message" rows="5"  placeholder="Message" required></textarea>
           <div class="form-status" id="form-status"></div>
           <button type="submit" class="submit-btn" id="submit-btn">Send</button>
+          <p class="form-notice">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben gemäß der <a href="privacy.html">Datenschutzerklärung</a> zu.</p>
         </form>
       </div>
     </div>
   </div>
+
+  <footer class="site-footer">
+    <a href="privacy.html">Datenschutz</a>
+  </footer>
 
   <script>
     // ── Theme logic ──
